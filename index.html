@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agri-research-skills · 作物养分高效利用与抗逆研究的 AI 技能包</title>
+<style>
+  :root{
+    --ink:#1c2521;--ink2:#41524a;--sub:#6b7d74;--line:#e3eae6;--bg:#f6f9f7;
+    --green:#2f6f4f;--green-l:#e8f2ec;--clay:#a9663c;--code:#13201a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 72px}
+  header{background:#fff;border-bottom:1px solid var(--line);padding:46px 20px 34px;margin-bottom:28px}
+  header .inner{max-width:880px;margin:0 auto}
+  .kicker{font-size:12.5px;letter-spacing:1.4px;color:var(--green);text-transform:uppercase;margin:0 0 10px;font-weight:600}
+  h1{margin:0 0 10px;font-size:30px;line-height:1.3;letter-spacing:.2px}
+  .lede{margin:0;color:var(--ink2);font-size:15.5px;max-width:640px}
+  .meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+  .tag{display:inline-block;background:var(--green-l);color:var(--green);font-size:12px;border-radius:20px;padding:3px 11px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 26px 10px;margin-bottom:20px}
+  h2{margin:0 0 14px;font-size:20px;line-height:1.45;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  h3{margin:22px 0 6px;font-size:15px;color:var(--green)}
+  p,li{font-size:15px}
+  ul,ol{margin:8px 0;padding-left:22px}
+  li{margin:5px 0}
+  code{background:#eff4f1;border-radius:4px;padding:1px 5px;font-size:13px;color:#245041}
+  pre{background:var(--code);color:#dfeae3;border-radius:8px;padding:14px 16px;overflow:auto;font-size:13px;line-height:1.65}
+  pre .c{color:#7e9a8b}
+  a{color:var(--green);text-decoration:none;border-bottom:1px solid rgba(47,111,79,.28)}
+  a:hover{border-bottom-color:var(--green)}
+  .skill{display:grid;grid-template-columns:1fr;gap:0}
+  .skill .name{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:15px;font-weight:600;color:var(--clay);margin:0 0 4px}
+  .skill .role{margin:0 0 12px;color:var(--sub);font-size:13.5px}
+  .io{display:grid;grid-template-columns:88px 1fr;gap:6px 14px;font-size:14px;margin:10px 0 14px}
+  .io dt{color:var(--sub)}
+  .io dd{margin:0}
+  table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:14px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-weight:600;color:var(--sub);font-size:13px;font-weight:600}
+  .note{border-left:3px solid var(--clay);background:#fdf7f3;padding:12px 16px;border-radius:0 8px 8px 0;font-size:14px;color:#5c4535;margin:16px 0}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14px;margin:14px 0 6px}
+  .flow b{background:var(--green-l);color:var(--green);border-radius:6px;padding:6px 12px;font-weight:600}
+  .flow span{color:var(--sub)}
+  footer{text-align:center;color:var(--sub);font-size:13px;margin-top:34px;line-height:2}
+  @media(max-width:620px){
+    h1{font-size:23px}.card{padding:20px 16px 4px}header{padding:30px 16px 24px}
+    .io{grid-template-columns:1fr;gap:2px}.io dt{margin-top:8px}
+  }
+</style>
+</head>
+<body>
+<header><div class="inner">
+  <p class="kicker">AGRI RESEARCH SKILLS</p>
+  <h1>把田间试验里最容易算错的两段，写成代码</h1>
+  <p class="lede">面向作物养分高效利用与抗逆研究的两个 AI 技能包：养分效率计算、田间试验统计。公式写死在脚本里，单位歧义不猜，数据不平衡就报错。</p>
+  <div class="meta">
+    <span class="tag">nutrient-efficiency</span>
+    <span class="tag">field-trial-stats</span>
+    <span class="tag">Python</span>
+    <span class="tag">MIT</span>
+  </div>
+</div></header>
+
+<div class="wrap">
+
+<section class="card">
+  <h2>两个技能各自解决什么</h2>
+  <p>它们不替代判断，只接管两件重复且容易出错的事：把小区实测数据折算成养分效率指标，以及把处理间的差异做成一版能写进论文的显著性结果。</p>
+
+  <div class="skill">
+    <p class="name">nutrient-efficiency</p>
+    <p class="role">从小区产量与植株养分含量出发，一次算齐八个效率指标</p>
+    <dl class="io">
+      <dt>输入</dt><dd>小区产量、地上部生物量、籽粒与秸秆养分浓度、施肥量与小区面积</dd>
+      <dt>输出</dt><dd>养分吸收量、收获指数、偏生产力 PFP、农学效率 AE、肥料回收率 RE、生理效率 PE、土壤养分依存率、养分盈亏</dd>
+      <dt>交付</dt><dd>Excel 工作簿、三线表（Markdown）、300 dpi 图</dd>
+    </dl>
+  </div>
+
+  <div class="skill">
+    <p class="name">field-trial-stats</p>
+    <p class="role">三种设计的方差分析，直接给出带字母标记的结果</p>
+    <dl class="io">
+      <dt>输入</dt><dd>小区级数据 + 设计类型（完全随机 / 随机区组 / 裂区）+ 区组与处理列名</dd>
+      <dt>输出</dt><dd>方差分析表、Tukey 或 LSD 多重比较、显著性字母、残差诊断、可直接粘进论文的方法段</dd>
+      <dt>交付</dt><dd>Excel 工作簿、三线表、方法段文字</dd>
+    </dl>
+  </div>
+
+  <p class="note">两个技能可以串联：先算养分效率拿到处理均值，再做显著性字母，把字母列回填进原表重跑，图上就自动带字母。</p>
+  <div class="flow"><b>养分效率</b><span>→</span><b>处理均值</b><span>→</span><b>方差分析 + 字母</b><span>→</span><b>回填重绘</b></div>
+</section>
+
+<section class="card">
+  <h2>安装</h2>
+  <p>技能就是纯文件夹，复制进 skills 目录即可被识别。只用其中一个，就单独复制对应子目录。</p>
+<pre>git clone https://github.com/pure5200/agri-research-skills.git
+cp -r agri-research-skills/skills/* ~/.doubao/agent_mode/workspace/.skills/
+
+<span class="c"># 依赖</span>
+pip install -r requirements.txt</pre>
+</section>
+
+<section class="card">
+  <h2>用法</h2>
+
+  <h3>养分效率：先看列怎么映射，再正式跑</h3>
+<pre>python skills/nutrient-efficiency/scripts/nue_calc.py --input 数据.xlsx --inspect
+python skills/nutrient-efficiency/scripts/nue_calc.py --input 数据.xlsx --outdir 结果</pre>
+  <p>没有现成表格时，可以先生成一份空白录入模板：</p>
+<pre>python skills/nutrient-efficiency/scripts/nue_calc.py --template 数据录入模板.xlsx</pre>
+
+  <h3>裂区试验（主区密度、副区除草剂）</h3>
+<pre>python skills/field-trial-stats/scripts/trial_stats.py \
+  --input 数据.xlsx --design splitplot \
+  --whole 密度 --sub 除草剂 --rep 区组 \
+  --value 籽粒产量 --value 株高</pre>
+
+  <h3>随机区组</h3>
+<pre>python skills/field-trial-stats/scripts/trial_stats.py \
+  --input 数据.xlsx --design rcbd --treat 处理 --rep 区组 --value 籽粒产量</pre>
+
+  <p>示例数据在 <code>examples/</code>，跑 <code>python examples/make_demo_data.py</code> 就能生成；对应的预期输出也在里面，可以先跟自己机器上的结果对一遍。</p>
+</section>
+
+<section class="card">
+  <h2>统计口径核对过</h2>
+  <p>平方和分解与 <code>statsmodels</code>、<code>SciPy</code> 逐项比对，不是"看起来对"：</p>
+  <table>
+    <thead><tr><th>项目</th><th>核对结果</th></tr></thead>
+    <tbody>
+      <tr><td>完全随机</td><td>处理项与误差项平方和、F 值、p 值与 <code>statsmodels</code> 序贯方差分析、<code>scipy.stats.f_oneway</code> 完全一致</td></tr>
+      <tr><td>随机区组</td><td>处理、区组、误差三项平方和与 <code>statsmodels</code> 一致</td></tr>
+      <tr><td>裂区</td><td>主区因子、主区误差、副区因子、交互项平方和一致；副区误差残差平方和与平方和分解差值为 0</td></tr>
+      <tr><td>显著性字母</td><td>全部两两组合检查，不存在"不显著却有共同字母"或"显著却无共同字母"</td></tr>
+    </tbody>
+  </table>
+  <p class="note">裂区的副区误差按 <code>a(r−1)(b−1)</code> 自由度构造，包含区组×副区与三因素交互两部分——小区内没有副区重复观测时二者无法分离，必须合并，否则误差自由度会算错。</p>
+</section>
+
+<section class="card">
+  <h2>已知限制</h2>
+  <ul>
+    <li>只处理<strong>平衡数据</strong>（各单元重复数一致）。缺区数据直接报错，需改用混合模型（REML）。</li>
+    <li>支持完全随机、随机区组、裂区三种设计，不支持条区设计与正交/响应面设计。</li>
+    <li>方差分析假定固定效应模型；多年多点数据应改用混合模型。</li>
+    <li>绘图默认调用系统中文字体（Microsoft YaHei / SimHei），Linux 环境需自行安装 CJK 字体。</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>目录与链接</h2>
+<pre>agri-research-skills/
+├── skills/
+│   ├── nutrient-efficiency/
+│   │   ├── SKILL.md
+│   │   ├── scripts/nue_calc.py
+│   │   └── references/formulas.md
+│   └── field-trial-stats/
+│       ├── SKILL.md
+│       ├── scripts/trial_stats.py
+│       └── references/designs.md
+├── examples/
+├── requirements.txt
+└── README.md</pre>
+  <ul>
+    <li><a href="https://github.com/pure5200/agri-research-skills">源码仓库</a> · <a href="https://github.com/pure5200/agri-research-skills/blob/main/README.md">README</a> · <a href="https://github.com/pure5200/agri-research-skills/blob/main/LICENSE">许可证（MIT）</a></li>
+    <li><a href="https://github.com/pure5200/agri-research-skills/blob/main/skills/nutrient-efficiency/SKILL.md">nutrient-efficiency / SKILL.md</a> · <a href="https://github.com/pure5200/agri-research-skills/blob/main/skills/field-trial-stats/SKILL.md">field-trial-stats / SKILL.md</a></li>
+    <li><a href="https://github.com/pure5200/agri-research-skills/tree/main/examples">示例数据与预期输出</a></li>
+  </ul>
+</section>
+
+<footer>
+  MIT License · 示例数据为模拟数据，不代表任何真实试验结果<br>
+  <span style="opacity:.75">「人工智能应用」课程实践 · 华中农业大学 资源与环境学院</span>
+</footer>
+
+</div>
+</body>
+</html>
